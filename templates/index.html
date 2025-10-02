@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWave - Real-time Weather</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%); min-height: 100vh; padding: 20px;">
+    
+    <div class="container" style="max-width: 500px; margin-top: 50px;">
+        <div class="card shadow-lg" style="border-radius: 20px; border: none;">
+            
+            <!-- Header -->
+            <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 20px 20px 0 0;">
+                <h1 class="h2 mb-1">🌤️ WeatherWave</h1>
+                <p class="mb-0 small">Real-time weather updates</p>
+            </div>
+            
+            <!-- Body -->
+            <div class="card-body p-4">
+                
+                <!-- Search Form -->
+                <form method="POST">
+                    <div class="mb-3">
+                        <input type="text" 
+                               name="name" 
+                               class="form-control form-control-lg" 
+                               placeholder="Enter city name (e.g., London, Tokyo, New York...)"
+                               value="{% if city_name %}{{ city_name }}{% endif %}"
+                               style="border-radius: 10px; font-size: 16px;"
+                               autocomplete="off"
+                               required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100" style="border-radius: 10px;">Search Weather</button>
+                </form>
+                
+                <!-- Weather Display -->
+                {% if temp %}
+                <div class="mt-4 p-4 text-center" style="background: linear-gradient(135deg, #e0f7fa 0%, #e1bee7 100%); border-radius: 15px;">
+                    
+                    <h3 class="mb-3">📍 {{ city_name }}</h3>
+                    
+                    <img src="https://openweathermap.org/img/wn/{{ icon }}@2x.png" 
+                         alt="{{ weather }}"
+                         style="width: 100px; height: 100px;">
+                    
+                    <h1 class="display-3 mb-2">{{ temp|round }}°C</h1>
+                    
+                    <p class="h5 text-capitalize mb-3">{{ weather }}</p>
+                    
+                    <p class="text-muted small mb-3">🕒 {{ last_updated }}</p>
+                    
+                    <!-- Min/Max -->
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="p-3 bg-white rounded">
+                                <div class="text-muted small">Min</div>
+                                <div class="h5 mb-0">{{ min_temp|round }}°C</div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-3 bg-white rounded">
+                                <div class="text-muted small">Max</div>
+                                <div class="h5 mb-0">{{ max_temp|round }}°C</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p class="text-muted small mt-3 mb-0">
+                        {% if forecast_used %}✅ Forecast data{% else %}ℹ️ Current data{% endif %}
+                    </p>
+                </div>
+                
+                {% elif error %}
+                <!-- Error -->
+                <div class="alert alert-danger mt-4" role="alert">
+                    ⚠️ {{ error }}
+                </div>
+                {% endif %}
+                
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
